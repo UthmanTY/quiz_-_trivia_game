@@ -1,19 +1,4 @@
-# from utils import (
-#     select_category, 
-#     quiz, 
-#     display_result, 
-#     load_questions
-# )
-from utils import *
-
-file_name = "questions.json"
-
-categories = load_questions(file_name)
-
-if not categories:
-    exit()
-
-print("Welcome to Game Trivia!")
+from utils import select_category, quiz, display_result, load_questions
 
 def play_game(categories):
 
@@ -38,4 +23,17 @@ def play_game(categories):
         if play_again == "n":
             break
 
-play_game(categories)
+def main():
+    file_name = "questions.json"
+
+    categories = load_questions(file_name)
+
+    if not categories:
+        return
+
+    print("Welcome to Game Trivia!")
+
+    play_game(categories)
+
+if __name__ == "__main__":
+    main()
